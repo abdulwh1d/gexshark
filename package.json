@@ -1,0 +1,8 @@
+{
+  "name": "gexshark",
+  "private": true,
+  "type": "module",
+  "description": "Upload an options montage screenshot, get gamma exposure levels on NQ futures.",
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node test/engine.test.mjs && node test/api.test.mjs" }
+}

@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEXShark: NQ gamma exposure levels from any options montage</title>
+<meta name="description" content="Upload a screenshot of your SPX, QQQ or NDX options montage. GEXShark reads every strike, finds the call walls, put walls and gamma flip, and converts each level to NQ futures. Free to try, no account needed.">
+<link rel="canonical" href="https://gexshark.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GEXShark">
+<meta property="og:title" content="GEXShark: NQ gamma levels from your options montage">
+<meta property="og:description" content="Screenshot in, levels out: call walls, put walls, gamma flip and bounce-or-break on NQ.">
+<meta property="og:url" content="https://gexshark.com/">
+<meta property="og:image" content="https://gexshark.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0f17">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"GEXShark","url":"https://gexshark.com/","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Reads an options montage screenshot and maps gamma exposure levels (call walls, put walls, gamma flip) onto NQ futures.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="brand" href="#/" aria-label="GEXShark home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 25c6-1 10-7 12-21 2 9 6 16 14 21z"/><path class="wave" d="M1 28c3-2 5-2 8 0s5 2 8 0 5-2 8 0 4 2 6 1" fill="none"/></svg>
+    <span>GEXShark</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#/scan" data-nav="scan">Scan</a>
+    <a href="#/history" data-nav="history">History</a>
+    <a href="#/account" data-nav="account" id="nav-account">Log in</a>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- HOME: real text so search engines can read the page -->
+  <section class="view" id="view-home">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="kicker">For NQ futures traders</p>
+        <h1>Your options montage, turned into gamma levels on NQ</h1>
+        <p class="lede">Upload screenshots of your SPX, QQQ and NDX option chains. GEXShark reads every strike, finds the call walls, put walls and gamma flip, and tells you whether to look for bounces or breaks today.</p>
+        <div class="cta">
+          <a class="btn primary" href="#/scan">Scan a montage free</a>
+          <a class="btn" href="#/account?mode=signup">Create an account</a>
+        </div>
+        <p class="fine">No account needed to try. An account saves every scan so you can go back to past dates.</p>
+      </div>
+      <figure class="hero-pic" aria-label="Example output">
+        <div class="mini">
+          <div class="mini-row t-call"><b>27,776.00</b><span class="pill">Call wall</span><em class="r-bounce">Bounce down</em></div>
+          <div class="mini-row t-call"><b>27,410.00</b><span class="pill">Call wall</span><em class="r-bounce">Bounce down</em></div>
+          <div class="mini-row t-now"><b>27,290.50</b><span class="pill">NQ now</span><em></em></div>
+          <div class="mini-row t-put"><b>27,220.50</b><span class="pill">Put wall</span><em class="r-bounce">Bounce up</em></div>
+          <div class="mini-row t-flip"><b>27,018.25</b><span class="pill">Gamma flip</span><em class="r-pivot">Pivot</em></div>
+          <div class="mini-row t-put"><b>26,791.75</b><span class="pill">Put wall</span><em class="r-break">Break down</em></div>
+        </div>
+        <figcaption>Example ladder. Your levels come from your own screenshots.</figcaption>
+      </figure>
+    </div>
+
+    <div class="band">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><b>Upload</b> one or more screenshots or phone photos of an option chain: strikes in the middle, calls and puts on either side.</li>
+        <li><b>Check the read.</b> GEXShark reads open interest, bid/ask, IV, delta and volume for every strike, and shows you the table so you can fix a misread.</li>
+        <li><b>Get your levels.</b> Every big strike is converted to NQ, labeled put wall, call wall or inflection point, and ranked against today's gamma flip.</li>
+      </ol>
+    </div>
+
+    <div class="band grid2">
+      <div>
+        <h2>What you get</h2>
+        <ul class="ticks">
+          <li>Put walls, call walls and inflection points on NQ, highest first</li>
+          <li>The gamma flip for Nasdaq (NDX + QQQ) and the S&amp;P (SPX, SPY)</li>
+          <li>A bounce-or-break read for the day and for each level</li>
+          <li>The expected 1σ range and touch odds from the options themselves</li>
+          <li>This week's news that can override the levels</li>
+          <li>A strike-to-NQ converter and a copy-ready list for your charts</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Works with</h2>
+        <p>Montages and option chains for <b>NDX/NDXP, QQQ, SPX/SPXW and SPY</b> from FactSet, thinkorswim, Webull, IBKR, TradingView and most brokers. A chain needs strikes and open interest, plus bid/ask or greeks.</p>
+        <p class="fine">Tip: screenshot the 0DTE expiration and include 20 or more strikes around the current price.</p>
+      </div>
+    </div>
+
+    <div class="band faq">
+      <h2>Questions</h2>
+      <details><summary>What is gamma exposure (GEX)?</summary><p>Option dealers hedge the options they sell. Gamma exposure estimates how much they have to buy or sell as price moves. Big open-interest strikes become levels where that hedging is heaviest.</p></details>
+      <details><summary>What's the difference between a put wall, a call wall and an inflection point?</summary><p>A put wall has more put open interest than call open interest, and usually acts as support. A call wall has more call open interest, and usually acts as resistance. An inflection point has put and call open interest within 15% of each other, so price can go either way there.</p></details>
+      <details><summary>What is the gamma flip, and what do bounce and break mean?</summary><p>The gamma flip is the price where total dealer gamma changes from positive to negative. Above it, dealers sell rallies and buy dips, so walls tend to hold and you look for bounces. Below it, dealers chase the move, so walls tend to break.</p></details>
+      <details><summary>How are SPX, QQQ and NDX strikes converted to NQ?</summary><p>NQ level = strike × (NQ price ÷ underlying price), using prices taken at the same moment, rounded to NQ's 0.25 tick. For example, with NDX at 20,000 and NQ at 20,100, the NDX 20,200 strike lands at 20,301.00 on NQ.</p></details>
+      <details><summary>Is this financial advice?</summary><p>No. GEXShark is an educational tool that estimates levels from the data you upload. Dealer positioning is assumed, open interest updates once a day, and news can override any level. Trade at your own risk.</p></details>
+    </div>
+  </section>
+
+  <!-- SCAN -->
+  <section class="view" id="view-scan" hidden>
+    <div class="page-head">
+      <h1>Scan a montage</h1>
+      <p class="muted" data-show="guest">You're scanning as a guest. <a href="#/account?mode=signup">Create a free account</a> to save scans and go back to past dates.</p>
+    </div>
+
+    <div id="scan-input">
+      <div class="panel">
+        <h2>1. Upload screenshots</h2>
+        <label class="drop" id="drop">
+          <input type="file" id="files" accept="image/png,image/jpeg,image/webp,image/*" multiple>
+          <span class="drop-big">Drop montage screenshots here, or tap to choose</span>
+          <span class="muted">SPX, QQQ, NDX or SPY. Several photos of the same chain are merged.</span>
+        </label>
+        <ul class="uploads" id="uploads" aria-live="polite"></ul>
+        <p class="fine" id="quota"></p>
+      </div>
+
+      <div class="panel" id="prices-panel" hidden>
+        <h2>2. Prices at the moment you took them</h2>
+        <div class="form-grid">
+          <label>Trading day<input type="date" id="trade-date" required></label>
+          <label>Time taken (ET)<input type="time" id="captured" required></label>
+          <label>NQ price<input type="number" id="nq-price" step="0.25" inputmode="decimal" placeholder="e.g. 27290.50" required></label>
+          <div class="inline-action"><button type="button" class="btn small" id="nq-estimate">Estimate from NDX</button></div>
+        </div>
+        <p class="fine" id="nq-note">Enter NQ as it was when you took the screenshots. Every level is converted with it.</p>
+        <div class="form-grid" id="spots"></div>
+        <p class="fine">Underlying prices come from the montage's bid/ask (put-call parity). Change them if your screen shows a different last price.</p>
+      </div>
+
+      <div class="panel" id="review-panel" hidden>
+        <h2>3. Check the read</h2>
+        <p class="muted">Open interest drives every level. Compare a few rows with your screenshot and fix anything that's off.</p>
+        <div class="tabs" id="review-tabs" role="tablist"></div>
+        <div class="scroll"><table class="grid" id="review-table"></table></div>
+        <div class="actions">
+          <button type="button" class="btn primary" id="go">Get levels</button>
+          <span class="error" id="go-error" role="alert"></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="results" hidden>
+      <div class="result-head">
+        <div>
+          <p class="kicker" id="r-date"></p>
+          <p class="lede" id="r-headline"></p>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn primary" id="save">Save to history</button>
+          <button type="button" class="btn" id="copy">Copy levels</button>
+          <button type="button" class="btn" id="new-scan">New scan</button>
+        </div>
+      </div>
+      <p class="flag" id="r-flags" hidden></p>
+      <div class="cards" id="r-cards"></div>
+
+      <section class="panel">
+        <h2>Levels on NQ, highest first</h2>
+        <p class="muted">Bounce means expect the level to hold. Break means expect price to slice through. ◆ marks a level two montages agree on.</p>
+        <ul class="key">
+          <li><i class="k-call"></i>Call wall: call OI bigger</li>
+          <li><i class="k-put"></i>Put wall: put OI bigger</li>
+          <li><i class="k-infl"></i>Inflection: within 15%</li>
+          <li><i class="k-now"></i>NQ now</li>
+          <li><i class="k-flip"></i>Gamma flip</li>
+        </ul>
+        <table class="ladder" id="r-ladder">
+          <thead><tr><th>NQ</th><th>Level</th><th>From</th><th>Look for</th><th class="r">Pts away</th><th>OI put / call</th><th class="r">Touch odds</th><th>Notes</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section class="panel">
+        <h2>News that can override the levels</h2>
+        <p class="muted">Around these, price moves on the news first and dealer hedging second, so walls fail more often. Times are Eastern.</p>
+        <ul class="news" id="r-news"></ul>
+      </section>
+
+      <section class="panel">
+        <h2>Montage check</h2>
+        <p class="muted">Every strike as read from your screenshots, with its NQ price. Bold rows made the ladder.</p>
+        <div class="tabs" id="r-tabs" role="tablist"></div>
+        <p class="muted small" id="r-und-line"></p>
+        <div class="scroll"><table class="grid" id="r-chain"></table></div>
+      </section>
+
+      <section class="panel">
+        <h2>Convert any strike to NQ</h2>
+        <form class="form-grid" id="conv">
+          <label>Underlying<select id="cv-und"></select></label>
+          <label>Underlying price<input type="number" id="cv-spot" step="any" inputmode="decimal"></label>
+          <label>NQ price<input type="number" id="cv-nq" step="any" inputmode="decimal"></label>
+          <label>Strike<input type="number" id="cv-k" step="any" inputmode="decimal"></label>
+        </form>
+        <output class="conv-out" id="cv-out" for="cv-spot cv-nq cv-k">Type a strike.</output>
+      </section>
+
+      <section class="panel" id="r-images" hidden>
+        <h2>Your screenshots</h2>
+        <div class="thumbs" id="r-thumbs"></div>
+      </section>
+
+      <details class="panel method">
+        <summary>How the levels are picked and read</summary>
+        <p>On each montage the 5 strikes with the most total open interest make the ladder, as long as each has at least 30% of the biggest strike's OI. The biggest call-OI and put-OI strikes are always kept. Put OI bigger: put wall. Call OI bigger: call wall. Within 15%: inflection point.</p>
+        <p>Each strike's volatility comes from its out-of-the-money bid/ask mid at the parity price, so stale broker greeks can't skew it. Gamma is re-priced across a range of prices with Black-Scholes; the gamma flip is where the total changes sign, nearest NQ. Touch odds ≈ 2 × the out-of-the-money delta. Dealers are assumed long calls and short puts, the standard GEX convention.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- HISTORY -->
+  <section class="view" id="view-history" hidden>
+    <div class="page-head">
+      <h1>History</h1>
+      <p class="muted" id="history-note"></p>
+    </div>
+    <ul class="history" id="history-list"></ul>
+  </section>
+
+  <!-- ACCOUNT -->
+  <section class="view narrow" id="view-account" hidden>
+    <div id="acct-out">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab" data-mode="login" role="tab">Log in</button>
+        <button type="button" class="tab" data-mode="signup" role="tab">Create account</button>
+      </div>
+      <form class="panel stack" id="login-form" data-mode="login">
+        <h1>Log in</h1>
+        <label>Email<input type="email" name="email" autocomplete="email" required></label>
+        <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+        <button class="btn primary" type="submit">Log in</button>
+        <button class="linkish" type="button" id="forgot">Forgot your password?</button>
+        <p class="error" role="alert"></p>
+      </form>
+      <form class="panel stack" id="signup-form" data-mode="signup" hidden>
+        <h1>Create an account</h1>
+        <label>Email<input type="email" name="email" autocomplete="email" required></label>
+        <label>Password <span class="muted small">(8 or more characters)</span><input type="password" name="password" autocomplete="new-password" minlength="8" required></label>
+        <label>Confirm password<input type="password" name="confirm" autocomplete="new-password" minlength="8" required></label>
+        <label class="check"><input type="checkbox" name="terms" required> I agree to the <a href="/terms" target="_blank">terms</a> and <a href="/privacy" target="_blank">privacy policy</a></label>
+        <button class="btn primary" type="submit">Create account</button>
+        <p class="error" role="alert"></p>
+      </form>
+      <div class="panel stack" id="check-email" hidden>
+        <h1>Check your email</h1>
+        <p>We sent a confirmation link to <b id="sent-to"></b>. Click it to verify your email, and you'll be logged in.</p>
+        <button class="btn" type="button" id="resend">Send it again</button>
+        <p class="fine" id="resend-note"></p>
+      </div>
+    </div>
+    <div class="panel stack" id="acct-in" hidden>
+      <h1>Your account</h1>
+      <p>Logged in as <b id="acct-email"></b></p>
+      <div class="actions">
+        <a class="btn primary" href="#/scan">New scan</a>
+        <a class="btn" href="#/history">History</a>
+        <button class="btn" type="button" id="logout">Log out</button>
+      </div>
+      <details class="danger">
+        <summary>Delete my account</summary>
+        <p>This deletes your account, every saved scan and every uploaded screenshot. It can't be undone.</p>
+        <button class="btn danger-btn" type="button" id="delete-account">Delete everything</button>
+        <p class="error" role="alert" id="delete-error"></p>
+      </details>
+    </div>
+  </section>
+
+  <!-- RESET PASSWORD (from the email link) -->
+  <section class="view narrow" id="view-reset" hidden>
+    <form class="panel stack" id="reset-form">
+      <h1>Choose a new password</h1>
+      <label>New password<input type="password" name="password" autocomplete="new-password" minlength="8" required></label>
+      <label>Confirm new password<input type="password" name="confirm" autocomplete="new-password" minlength="8" required></label>
+      <button class="btn primary" type="submit">Save password</button>
+      <p class="error" role="alert"></p>
+    </form>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<footer class="foot">
+  <p>GEXShark is an educational tool, not financial advice. Levels are estimates from the data you upload; trade at your own risk.</p>
+  <p><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · © 2026 GEXShark</p>
+</footer>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
