@@ -1,4 +1,5 @@
 // Local test server: serves the site and fakes the API (no keys, no network).
+// test/fixtures.json holds synthetic option chains generated from Black-Scholes, not real market data.
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';

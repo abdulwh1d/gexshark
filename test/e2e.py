@@ -3,9 +3,12 @@ from playwright.async_api import async_playwright
 ROOT = '/home/claude/gexshark'; OUT = ROOT + '/test/out'; os.makedirs(OUT, exist_ok=True)
 IMGS = sorted(glob.glob('/mnt/user-data/uploads/*-image.jpg'))[:3] or [ROOT + '/og.png'] * 3
 FAKE = open(ROOT + '/test/fake-supabase.js').read()
-srv = subprocess.Popen(['node', ROOT + '/test/devserver.mjs'], env={**os.environ, 'FAKE_SB': '1', 'PORT': '8787'}, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+import socket
+with socket.socket() as _s:
+    _s.bind(('127.0.0.1', 0)); PORT = _s.getsockname()[1]
+srv = subprocess.Popen(['node', ROOT + '/test/devserver.mjs'], env={**os.environ, 'FAKE_SB': '1', 'PORT': str(PORT)}, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 time.sleep(0.8)
-BASE = 'http://localhost:8787'
+BASE = f'http://localhost:{PORT}'
 errors = []
 def check(cond, msg):
     print(('PASS ' if cond else 'FAIL ') + msg)
@@ -82,6 +85,8 @@ async def main():
         await m.screenshot(path=OUT + '/results-phone.png', full_page=True)
         sw = await m.evaluate('document.documentElement.scrollWidth'); check(sw <= 390, f'no sideways scroll on phone ({sw})')
         await b.close()
-    srv.terminate()
     print('\nERRORS:' if errors else '\nALL E2E CHECKS PASSED', *errors, sep='\n  ')
-asyncio.run(main())
+try:
+    asyncio.run(main())
+finally:
+    srv.kill()
